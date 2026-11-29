@@ -13,3 +13,5 @@
 .DS_Store
 !dashboard/
 !dashboard/*
+.vercel
+.env*
