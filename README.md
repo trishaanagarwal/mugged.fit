@@ -47,13 +47,14 @@ In short: **training data was collected automatically by a scraper; the 59 test 
 
 The data was collected for non-commercial research only: this is a student project, nothing is sold, and no contact or personal details were kept.
 
-Listings were collected with Apify scrapers (`collect.py`), one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved. Every source was mapped to one shared schema so they could be compared and merged.
+**Who did what:**
 
-Rooms used as the test set were checked by hand in the browser with the bookmarklet (`Data Collection/bookmarklet/`): each listing page was opened and every field was read off the page. When Flatmates pushed back with HTTP 429 errors, scraping was stopped instead of being pushed harder.
+- **Trishaan Agarwal** set the research design: the 40 suburbs, every variable and how it is defined, the classification rules (what counts as a private room, when bills count as included, what to exclude), and which listings were good enough to keep. He hand-checked the test rooms in his own browser, and also tried browser AI agents for gathering listings (see below).
+- **Claude Code** ran the Apify scrapers (`collect.py`), one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved, and every source was mapped to one shared schema. Claude Code also built the bookmarklet (`Data Collection/bookmarklet/`) used for hand-checking: it reads the data embedded in each Flatmates listing page and asks only for what has to be judged from the photos.
 
-Only the Flatmates room data went into the final model.
+When Flatmates pushed back with HTTP 429 errors, scraping was stopped instead of being pushed harder. Only the Flatmates room data went into the final model.
 
-**No AI-generated data is in the dataset.** Early on, a browser AI assistant was tried for filling in the hand-check list; it invented listings, so all of its work was thrown out and the hand-checking was redone with the bookmarklet, which reads each page's own data.
+**No AI-agent data is in the final dataset.** One browser AI agent run invented listings (made-up IDs, suburbs and rents), so all of that agent's work was thrown out, a guard was added so only listings that exist in the scraped data can be loaded, and the hand-checking was redone with the bookmarklet.
 
 ## 2. The model
 
