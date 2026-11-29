@@ -166,7 +166,7 @@ footer{padding:clamp(72px,10vh,112px) 0 32px}
 .mega span{color:#F6F2E4}
 .foot{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;border-top:2px solid #3A3524;padding-top:24px;align-items:start}
 .foot p{grid-column:1/7;margin:0;max-width:52ch}
-.foot .row{grid-column:8/13;justify-content:flex-end}
+.foot .row{grid-column:1/13;justify-content:flex-start}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;color:var(--dim-d)}
 
 /* ---------- responsive ---------- */
@@ -210,3 +210,25 @@ footer{padding:clamp(72px,10vh,112px) 0 32px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ticket.idle .verdict,.ticket.idle .figs,.ticket.idle .scale{opacity:.25}
 .peek[hidden]{display:none}
+/* portrait tablets (iPad, iPad Pro): stack the hero and let the words fill the height */
+@media (orientation:portrait) and (min-width:640px){
+  .words,.hero__foot{grid-column:1/13}
+  .words{font-size:min(26vw,22vh)}
+  .hero__foot{margin-top:24px}
+  .hero__foot p{max-width:60ch}
+}
+/* short phones (iPhone SE and similar): keep the buttons on the first screen */
+@media (max-width:639px){
+  .hero__top .label:first-child{display:none}
+  .hero__top .label:last-child{display:block}
+}
+@media (max-width:639px) and (max-height:760px){
+  .hero{padding-top:76px}
+  .hero__foot p{display:none}
+  .words{font-size:min(27vw,calc((100svh - 340px)/2.9))}
+  .hero .btn--line{display:none}
+  .hero h1{margin-bottom:16px}
+}
+@media (max-width:359px) and (max-height:760px){
+  .words{font-size:min(27vw,calc((100svh - 400px)/2.9))}
+}
