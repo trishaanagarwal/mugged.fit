@@ -45,6 +45,8 @@ This repo holds the cleaned data behind the model and dashboard (section 7), not
 
 In short: **training data was collected automatically by a scraper; the 59 test rooms were checked by hand.**
 
+The data was collected for non-commercial research only: this is a student project, nothing is sold, and no contact or personal details were kept.
+
 Listings were collected with Apify scrapers (`collect.py`), one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved. Every source was mapped to one shared schema so they could be compared and merged.
 
 Rooms used as the test set were checked by hand in the browser with the bookmarklet (`Data Collection/bookmarklet/`): each listing page was opened and every field was read off the page. When Flatmates pushed back with HTTP 429 errors, scraping was stopped instead of being pushed harder.
