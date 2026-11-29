@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mugged.fit: rent check for Melbourne share-house rooms</title>
+<meta name="description" content="Type in a Melbourne room's suburb, weekly rent and a few details, and see if it sits above, inside or below the usual range for rooms like it.">
+<meta property="og:title" content="mugged.fit: is your Melbourne room rent a mugging?">
+<meta property="og:description" content="A rent check trained on 1,104 Flatmates rooms across 36 Melbourne suburbs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFD400">
+<!-- <link rel="canonical" href="https://mugged.fit/"> : switch on once the domain points here -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y:#FFD400;          /* caution-tape yellow */
+  --ink:#14120B;        /* warm near-black */
+  --paper:#F3EFE4;
+  --dim:#5B5644;        /* muted text on yellow/paper, 6.5:1 on yellow */
+  --dim-d:#B4AE98;      /* muted text on ink */
+  --line:rgba(20,18,11,.16);
+  --gut:clamp(20px,5.5vw,80px);
+  --max:1280px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sans:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:400 17px/1.55 var(--sans);color:var(--ink);background:var(--y);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--y)}
+.wrap{max-width:calc(var(--max) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.label{font:500 13px/1.3 var(--mono);letter-spacing:.02em}
+.skip{position:absolute;left:var(--gut);top:-60px;background:var(--ink);color:var(--y);padding:10px 14px;z-index:20}
+.skip:focus{top:10px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:10;background:var(--y);border-bottom:2px solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:900 22px/1 var(--sans);font-stretch:75%;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--ink);color:var(--y);font-size:15px;border-radius:2px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{font:500 14px/1 var(--mono);text-decoration:none;padding:14px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .25s var(--ease)}
+.nav ul a:hover{background-size:100% 2px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;font:700 17px/1 var(--sans);font-stretch:90%;text-decoration:none;border:2px solid var(--ink);border-radius:2px;cursor:pointer;
+  transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .15s}
+.btn--solid{background:var(--ink);color:var(--y);box-shadow:0 0 0 var(--ink)}
+.btn--line{background:transparent;color:var(--ink)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
+.btn--solid:hover{box-shadow:3px 3px 0 #6b6230}
+.btn:active{transform:translate(0,0) scale(.98);box-shadow:0 0 0 var(--ink);transition-duration:.06s}
+.btn svg{transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.dark .btn--line{color:var(--y);border-color:var(--y)}
+.dark .btn--line:hover{box-shadow:3px 3px 0 var(--y)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;padding:96px 0 clamp(28px,5vh,48px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero .wrap{width:100%}
+.hero__top{display:flex;justify-content:space-between;gap:24px;border-top:2px solid var(--ink);padding-top:12px}
+.hero .wrap{display:flex;flex-direction:column;flex:1}
+.hero__body{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-top:auto;padding-top:clamp(24px,4vh,48px)}
+.words{grid-column:1/9;font:900 min(17vw,26vh)/.95 var(--sans);font-stretch:62%;letter-spacing:-.025em;margin:0;display:grid}
+.words span{display:block;width:max-content;transform-origin:0 70%}
+.words .w2{margin-left:clamp(40px,22vw,330px)}
+.words .w3{margin-left:clamp(14px,8vw,120px)}
+.hero__foot{grid-column:9/13;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:.6vh}
+.hero h1{font:800 clamp(26px,2.5vw,36px)/1.04 var(--sans);font-stretch:85%;letter-spacing:-.015em;margin:0 0 14px}
+.hero__foot p{margin:0 0 22px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+[data-enter]{animation:stamp .55s var(--ease) both}
+@keyframes stamp{from{opacity:0;transform:scale(1.18) rotate(-1.5deg)}60%{opacity:1}to{opacity:1;transform:none}}
+.w1{animation-delay:.05s!important}.w2{animation-delay:.25s!important}.w3{animation-delay:.45s!important}
+.rise{animation:rise .6s .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- tape ---------- */
+.taped{border-top:32px solid var(--ink)}
+.taped::before{content:"";position:absolute;inset:-30px 0 auto;height:28px;background:repeating-linear-gradient(-45deg,var(--ink) 0 22px,var(--y) 22px 44px)}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:clamp(80px,11vh,120px) 0 clamp(64px,9vh,96px)}
+.dark{background:var(--ink);color:#F6F2E4}
+.paper{background:var(--paper)}
+.kicker{display:flex;justify-content:space-between;border-top:2px solid currentColor;padding-top:12px;margin-bottom:clamp(28px,5vh,48px)}
+h2{font:900 clamp(48px,7.4vw,108px)/.88 var(--sans);font-stretch:62%;letter-spacing:-.02em;margin:0}
+.lede{font-size:clamp(17px,1.35vw,20px);max-width:46ch;margin:16px 0 0}
+.dark .dim{color:var(--dim-d)}
+
+/* ---------- checker ---------- */
+.check{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(32px,5vh,56px)}
+.form{grid-column:1/7;display:grid;gap:22px;align-content:start}
+.out{grid-column:8/13}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.flabel{display:block;font:500 13px/1.3 var(--mono);color:var(--dim-d);margin-bottom:8px;padding:0}
+.rent{display:flex;align-items:baseline;gap:8px;border-bottom:3px solid var(--y);padding-bottom:4px}
+.rent span{font:900 clamp(56px,7vw,96px)/1 var(--sans);font-stretch:62%;color:var(--y)}
+.rent input{all:unset;width:100%;min-width:0;font:900 clamp(56px,7vw,96px)/1 var(--sans);font-stretch:62%;color:var(--y);caret-color:var(--y)}
+.rent:focus-within{border-bottom-color:#fff}
+.rent small{font:500 15px/1 var(--mono);color:var(--dim-d);white-space:nowrap}
+select{appearance:none;width:100%;height:52px;padding:0 44px 0 14px;font:600 18px/1 var(--sans);color:#F6F2E4;background:#211E14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23FFD400' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 16px center no-repeat;border:2px solid #3A3524;border-radius:2px;cursor:pointer}
+select:hover{border-color:var(--y)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.trio{display:grid;grid-template-columns:repeat(3,auto);gap:22px;justify-content:start}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-width:44px;height:44px;padding:0 14px;font:600 16px/1 var(--sans);border:2px solid #3A3524;border-radius:2px;transition:background-color .12s,color .12s,border-color .12s,transform .12s var(--ease);user-select:none}
+.seg label:hover span{border-color:var(--y)}
+.seg input:checked+span{background:var(--y);color:var(--ink);border-color:var(--y)}
+.seg input:active+span{transform:scale(.95)}
+.seg input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+.ticks{display:flex;gap:22px;flex-wrap:wrap}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:16px}
+.tick input{appearance:none;width:24px;height:24px;margin:0;border:2px solid #6A634A;border-radius:2px;display:grid;place-items:center;cursor:pointer;transition:background-color .12s,border-color .12s}
+.tick input:checked{background:var(--y);border-color:var(--y)}
+.tick input:checked::after{content:"";width:12px;height:6px;border:solid var(--ink);border-width:0 0 3px 3px;transform:translate(0,-2px) rotate(-45deg)}
+.tick:hover input{border-color:var(--y)}
+
+.ticket{border:2px solid var(--y);padding:clamp(20px,2.4vw,32px);position:sticky;top:84px}
+.ticket__head{display:flex;justify-content:space-between;color:var(--dim-d);border-bottom:1px dashed #4A4430;padding-bottom:12px}
+.verdict{font:900 clamp(76px,8.6vw,128px)/.98 var(--sans);font-stretch:62%;letter-spacing:-.02em;color:var(--y);margin:18px 0 14px}
+.verdict.hit{animation:hit .38s var(--ease)}
+@keyframes hit{0%{transform:scale(1.12);opacity:.3}100%{transform:none;opacity:1}}
+.say{min-height:3.1em;margin:0 0 20px;font-size:18px;max-width:38ch}
+.figs{display:grid;grid-template-columns:1fr 1fr;border-top:1px dashed #4A4430}
+.figs div{padding:14px 0}
+.figs div+div{border-left:1px dashed #4A4430;padding-left:20px}
+.figs b{display:block;font:800 clamp(30px,2.8vw,40px)/1.05 var(--sans);font-stretch:75%;color:#F6F2E4}
+.scale{position:relative;height:72px;margin-top:8px}
+.scale .track{position:absolute;left:0;right:0;top:30px;height:2px;background:#4A4430}
+.scale .band{position:absolute;top:22px;height:18px;background:var(--y);transition:left .35s var(--ease),width .35s var(--ease)}
+.scale .you{position:absolute;top:0;width:0;transition:left .35s var(--ease)}
+.scale .you::before{content:"";position:absolute;left:-1px;top:14px;width:3px;height:34px;background:#F6F2E4}
+.scale .you i{position:absolute;left:0;top:-4px;transform:translateX(-50%);font:600 12px/1 var(--mono);font-style:normal;background:#F6F2E4;color:var(--ink);padding:3px 6px;white-space:nowrap}
+.scale .lo,.scale .hi{position:absolute;top:48px;font:500 13px/1 var(--mono);color:var(--dim-d);transform:translateX(-50%);transition:left .35s var(--ease)}
+.fine{font:400 13px/1.5 var(--mono);color:var(--dim-d);margin:16px 0 0}
+
+/* ---------- evidence ---------- */
+.exhibit{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start;padding-top:clamp(28px,4vh,40px);border-top:2px solid var(--ink)}
+.exhibit+.exhibit{margin-top:clamp(56px,9vh,96px)}
+.exhibit__text{grid-column:1/5}
+.exhibit__fig{grid-column:5/13;margin:0 10px 10px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--y);border:2px solid var(--ink);padding:6px 10px 6px 8px;font:600 13px/1 var(--mono)}
+.tag::before{content:"";width:9px;height:9px;border:2px solid var(--ink);border-radius:50%}
+.exhibit h3{font:900 clamp(34px,3.6vw,52px)/.92 var(--sans);font-stretch:62%;letter-spacing:-.01em;margin:18px 0 14px}
+.exhibit p{margin:0;max-width:40ch}
+.big{font:900 clamp(56px,6vw,88px)/.9 var(--sans);font-stretch:62%;display:block;margin-top:24px}
+.frame{display:block;border:2px solid var(--ink);background:#fff;padding:clamp(8px,1.2vw,16px);overflow:hidden;box-shadow:8px 8px 0 var(--ink);transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.frame img{transition:transform .5s var(--ease)}
+.frame:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+.frame:hover img{transform:scale(1.02)}
+
+/* ---------- how ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:clamp(28px,4vh,40px) 0 0}
+.stats div{border-top:2px solid var(--ink);padding-top:12px}
+.stats dt{font:500 13px/1.3 var(--mono);color:var(--dim)}
+.stats dd{margin:6px 0 0;font:900 clamp(40px,4.4vw,64px)/.95 var(--sans);font-stretch:62%}
+@media (max-width:639px){.stats{grid-template-columns:1fr 1fr}}
+.steps{list-style:none;margin:clamp(32px,5vh,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:14px;counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font:900 clamp(64px,6.4vw,96px)/.9 var(--sans);font-stretch:62%;margin-bottom:14px}
+.steps h3{font:800 22px/1.1 var(--sans);font-stretch:85%;margin:0 0 8px}
+.steps p{margin:0;font-size:16px}
+.blind{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(40px,7vh,72px);background:var(--ink);color:#F6F2E4;padding:clamp(24px,3vw,40px)}
+.blind h3{grid-column:1/5;font:900 clamp(34px,3.6vw,52px)/.92 var(--sans);font-stretch:62%;margin:0;color:var(--y)}
+.blind p{grid-column:5/13;margin:0;font-size:clamp(17px,1.35vw,20px);max-width:58ch}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(72px,10vh,112px) 0 32px}
+.mega{font:900 min(25.2vw,372px)/.95 var(--sans);font-stretch:62%;letter-spacing:-.03em;color:var(--y);margin:0 0 clamp(20px,4vh,40px);white-space:nowrap}
+.mega span{color:#F6F2E4}
+.foot{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;border-top:2px solid #3A3524;padding-top:24px;align-items:start}
+.foot p{grid-column:1/7;margin:0;max-width:52ch}
+.foot .row{grid-column:8/13;justify-content:flex-end}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;color:var(--dim-d)}
+
+/* ---------- responsive ---------- */
+@media (max-width:899px){
+  .words,.hero__foot{grid-column:1/13}
+  .words{font-size:min(24vw,19vh)}
+  .hero__foot{margin-top:24px}
+}
+@media (max-width:1199px){.trio{grid-template-columns:1fr}}
+.peek{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--y);color:var(--ink);border-top:2px solid var(--ink);padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));display:none;align-items:baseline;gap:14px;transform:translateY(110%);transition:transform .25s var(--ease)}
+.peek b{font:900 34px/1 var(--sans);font-stretch:62%}
+.peek.on{transform:none}
+@media (max-width:1023px){
+  .peek{display:flex}
+  .form,.out{grid-column:1/13}
+  .ticket{position:static}
+  .exhibit__text,.exhibit__fig{grid-column:1/13}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .blind h3,.blind p{grid-column:1/13}
+}
+@media (max-width:639px){
+  body{font-size:16px}
+  .nav ul{display:none}
+  .hero{padding-top:84px}
+  .hero__top .label:last-child,.kicker span+span{display:none}
+  .words{font-size:27vw}
+  .words .w2{margin-left:18vw}.words .w3{margin-left:5vw}
+  .row .btn{flex:1 1 100%;justify-content:center}
+  .pair{grid-template-columns:1fr}
+  .trio{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .foot p,.foot .row{grid-column:1/13}
+  .foot .row{justify-content:stretch}
+  .figs div+div{padding-left:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="mugged.fit, back to top"><b>m</b>mugged.fit</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#check">Checker</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#how">Method</a></li>
+        <li><a href="#code">Code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero__top">
+        <span class="label">Melbourne share houses</span>
+        <span class="label num">1,104 rooms · 36 suburbs · Nov 2026</span>
+      </div>
+      <div class="hero__body">
+      <p class="words" aria-hidden="true">
+        <span class="w1" data-enter>Mugged.</span>
+        <span class="w2" data-enter>Fit.</span>
+        <span class="w3" data-enter>Bargain.</span>
+      </p>
+      <div class="hero__foot rise">
+        <h1 id="h1">A rent check for Melbourne share-house rooms.</h1>
+          <p>Put in the suburb, the weekly rent and what the listing says. A model trained on 1,104 Flatmates rooms tells you which of the three words you are.</p>
+          <div class="row">
+            <a class="btn btn--solid" href="#check">Check your rent <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></a>
+            <a class="btn btn--line" href="#evidence">See the evidence</a>
+          </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark taped" id="check" aria-labelledby="check-h">
+    <div class="wrap">
+      <div class="kicker label"><span>01 · The checker</span><span class="dim">Updates as you type</span></div>
+      <h2 id="check-h">Check a room</h2>
+      <p class="lede dim">Copy what the listing says. Nothing you type leaves this page.</p>
+
+      <div class="check">
+        <form class="form" id="form" novalidate>
+          <div>
+            <label class="flabel" for="rent">Weekly rent</label>
+            <div class="rent"><span aria-hidden="true">$</span><input id="rent" name="rent" type="text" inputmode="numeric" autocomplete="off" value="350" aria-describedby="rent-err"><small>per week</small></div>
+            <p class="fine" id="rent-err" hidden>Type the weekly rent in dollars, between 50 and 2,000.</p>
+          </div>
+          <div>
+            <label class="flabel" for="suburb">Suburb</label>
+            <select id="suburb" name="suburb"></select>
+          </div>
+          <fieldset>
+            <legend>Bathroom</legend>
+            <div class="seg">
+              <label><input type="radio" name="bathroom" value="ensuite"><span>Ensuite</span></label>
+              <label><input type="radio" name="bathroom" value="own"><span>Own, down the hall</span></label>
+              <label><input type="radio" name="bathroom" value="shared" checked><span>Shared</span></label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <fieldset>
+              <legend>Bills included</legend>
+              <div class="seg">
+                <label><input type="radio" name="bills" value="included"><span>Yes</span></label>
+                <label><input type="radio" name="bills" value="excluded" checked><span>No</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Furnished</legend>
+              <div class="seg">
+                <label><input type="radio" name="furnished" value="yes" checked><span>Yes</span></label>
+                <label><input type="radio" name="furnished" value="no"><span>No</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="trio">
+            <fieldset><legend>Bedrooms in the place</legend><div class="seg" data-count="beds" data-min="1" data-max="6" data-val="3"></div></fieldset>
+            <fieldset><legend>Bathrooms</legend><div class="seg" data-count="baths" data-min="1" data-max="4" data-val="1"></div></fieldset>
+            <fieldset><legend>Others living there</legend><div class="seg" data-count="occupants" data-min="1" data-max="7" data-val="2"></div></fieldset>
+          </div>
+          <div class="ticks">
+            <label class="tick"><input type="checkbox" name="shared_room"> I'd share the bedroom</label>
+            <label class="tick"><input type="checkbox" name="student"> Student accommodation</label>
+          </div>
+        </form>
+
+        <div class="out">
+          <div class="ticket" aria-live="polite">
+            <div class="ticket__head label"><span>Verdict</span><span id="where">Brunswick</span></div>
+            <p class="verdict" id="verdict">Fit.</p>
+            <p class="say" id="say">&nbsp;</p>
+            <div class="figs">
+              <div><span class="label dim">Expected rent</span><b class="num" id="exp">$0</b></div>
+              <div><span class="label dim">Usual range</span><b class="num" id="rng">$0–0</b></div>
+            </div>
+            <div class="scale" aria-hidden="true">
+              <div class="track"></div><div class="band" id="band"></div>
+              <span class="lo num" id="lo"></span><span class="hi num" id="hi"></span>
+              <div class="you" id="you"><i>you</i></div>
+            </div>
+            <p class="fine">Usual range: where 8 in 10 rooms like this one sit. Above it you've been mugged; below it is a bargain.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="evidence" aria-labelledby="ev-h">
+    <div class="wrap">
+      <div class="kicker label"><span>02 · The evidence</span><span>Power BI report, 3 pages</span></div>
+      <h2 id="ev-h">The evidence file</h2>
+      <p class="lede">Three pages from the report behind the model. Open any of them full size.</p>
+
+      <article class="exhibit" style="margin-top:clamp(40px,7vh,72px)">
+        <div class="exhibit__text">
+          <span class="tag">Exhibit A</span>
+          <h3>The market, suburb by suburb</h3>
+          <p>A private room in South Melbourne asks a median $450 a week. In Burwood and Bundoora it is $260.</p>
+          <span class="big num">$325</span><span class="label">median weekly rent, all 1,163 rooms</span>
+        </div>
+        <figure class="exhibit__fig"><a class="frame" href="page1.png" target="_blank" rel="noopener"><img src="page1.png" width="1418" height="1334" loading="lazy" alt="Power BI page: median weekly rent by suburb for private rooms, from $450 in South Melbourne to $260 in Burwood; a map of Melbourne with bigger circles where rent is higher; a histogram of rooms in $50 bands peaking at $300 to $350."></a></figure>
+      </article>
+
+      <article class="exhibit">
+        <div class="exhibit__text">
+          <span class="tag">Exhibit B</span>
+          <h3>What moves the price</h3>
+          <p>Furniture adds about 8%, bills included about 5.5%. Sharing the bedroom takes 28% off. The same standard room costs $360 in Southbank and $244 in Preston.</p>
+          <span class="big num">−28.1%</span><span class="label">for sharing the bedroom</span>
+        </div>
+        <figure class="exhibit__fig"><a class="frame" href="page2.png" target="_blank" rel="noopener"><img src="page2.png" width="1424" height="1334" loading="lazy" alt="Power BI page: bar chart of how each feature changes weekly rent, from furnished +8.1% to shared room −28.1%; and the model's price for the same standard room in each suburb, from $360 in Southbank to $244 in Preston."></a></figure>
+      </article>
+
+      <article class="exhibit">
+        <div class="exhibit__text">
+          <span class="tag">Exhibit C</span>
+          <h3>How close the guesses land</h3>
+          <p>On 59 rooms checked by hand, the model misses by $48 a week on average. Guessing the median misses by $91. Five of the 59 came out mugged.</p>
+          <span class="big num">$48</span><span class="label">average miss per week</span>
+        </div>
+        <figure class="exhibit__fig"><a class="frame" href="page3.png" target="_blank" rel="noopener"><img src="page3.png" width="1780" height="1334" loading="lazy" alt="Power BI page: the model's average miss is $48 against $91 for guessing the median, 64% of test rooms predicted within $50; a scatter of predicted against actual rent for 59 hand-checked rooms; a table of the five rooms flagged as mugged, in Brunswick East, Elwood, Fitzroy, Southbank and St Kilda."></a></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec taped" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="kicker label"><span>03 · The method</span><span>OLS · log-linear · HC3 standard errors</span></div>
+      <h2 id="how-h">The statistics behind the checker</h2>
+      <dl class="stats">
+        <div><dt>Training sample</dt><dd class="num">n = 1,104</dd></div>
+        <div><dt>Holdout test set</dt><dd class="num">n = 59</dd></div>
+        <div><dt>R² (adjusted 0.54)</dt><dd class="num">0.56</dd></div>
+        <div><dt>Out-of-sample MAE</dt><dd class="num">$48</dd></div>
+      </dl>
+      <ol class="steps">
+        <li><h3>Collect and validate</h3><p>1,104 room listings scraped from Flatmates across 36 suburbs. Card fields were validated against 30 listings read in full: rent matched on 29.</p></li>
+        <li><h3>Fit a log-linear OLS</h3><p>Log rent regressed on suburb fixed effects, bathroom type, bills, furnishing and household size. Each coefficient reads as a percentage effect, with heteroskedasticity-consistent (HC3) standard errors.</p></li>
+        <li><h3>Test on a holdout set</h3><p>59 hand-verified rooms kept out of training. Mean absolute error $48 a week against $91 for a median baseline; 64% predicted within $50.</p></li>
+        <li><h3>Classify with a prediction interval</h3><p>Each room gets an 80% prediction interval. Above the upper bound: mugged. Inside: fit. Below: bargain. Your browser runs the same maths.</p></li>
+      </ol>
+      <div class="blind">
+        <h3>Limitations</h3>
+        <p>The model only sees what search cards show, so aircon, light and condition become omitted variables. The hand-checked rooms skew pricier than the market (selection bias), and the coefficients show association, not causation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dark" id="code">
+  <div class="wrap">
+    <p class="mega" aria-hidden="true">mugged<span>.fit</span></p>
+    <div class="foot">
+      <p>The scraper, the notebook and the bookmarklet used to check rooms by hand are open source. Listing data stays out of the repo.</p>
+      <div class="row">
+        <!-- GitHub repo -->
+        <a class="btn btn--line" id="gh" href="https://github.com/trishaanagarwal/mugged.fit" target="_blank" rel="noopener">Read the code on GitHub <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></a>
+      </div>
+    </div>
+    <div class="legal label"><span>© 2026 mugged.fit</span><span>Data: Flatmates.com.au search results, November 2026. Not financial advice.</span></div>
+  </div>
+</footer>
+
+<div class="peek label" id="peek" aria-hidden="true"><b id="pk-v">Fit.</b><span id="pk-t"></span></div>
+
+<script src="checker.js"></script>
+<script>
+(async () => {
+  const m = await (await fetch("model.json")).json();
+  const f = document.getElementById("form");
+  const $ = id => document.getElementById(id);
+  const money = v => "$" + Math.round(v).toLocaleString("en-AU");
+
+  // suburbs the model knows
+  $("suburb").innerHTML = m.suburbs.map(s => `<option${s === "Brunswick" ? " selected" : ""}>${s}</option>`).join("");
+  // number chips
+  f.querySelectorAll("[data-count]").forEach(g => {
+    for (let i = +g.dataset.min; i <= +g.dataset.max; i++)
+      g.insertAdjacentHTML("beforeend", `<label><input type="radio" name="${g.dataset.count}" value="${i}"${i == g.dataset.val ? " checked" : ""}><span>${i === +g.dataset.max && g.dataset.count !== "baths" ? i + "+" : i}</span></label>`);
+  });
+
+  const lines = {
+    mugged: r => r.overpriced
+      ? `Daylight robbery. About 39 in 40 rooms like this cost less.`
+      : `Above the usual range. About 9 in 10 rooms like this cost less.`,
+    fit: () => `Inside the usual range. Not cheap, not a stitch-up.`,
+    bargain: () => `Below the usual range. About 9 in 10 rooms like this cost more. Read the listing twice.`,
+  };
+  const word = { mugged: "Mugged.", fit: "Fit.", bargain: "Bargain." };
+  let last = "";
+
+  function run() {
+    const d = new FormData(f);
+    const rent = Number(String(d.get("rent")).replace(/[^\d.]/g, ""));
+    const ok = rent >= 50 && rent <= 2000;
+    $("rent-err").hidden = ok;
+    $("rent").setAttribute("aria-invalid", !ok);
+    if (!ok) return;
+    const room = { suburb: d.get("suburb"), rent, bathroom: d.get("bathroom"), bills: d.get("bills"), furnished: d.get("furnished"),
+      beds: +d.get("beds"), baths: +d.get("baths"), occupants: +d.get("occupants"),
+      shared_room: d.get("shared_room") ? 1 : 0, student: d.get("student") ? 1 : 0 };
+    const r = checkRoom(m, room);
+
+    const v = $("verdict");
+    v.textContent = word[r.verdict];
+    if (r.verdict !== last) { v.classList.remove("hit"); void v.offsetWidth; v.classList.add("hit"); last = r.verdict; }
+    $("say").textContent = lines[r.verdict](r);
+    $("where").textContent = room.suburb;
+    $("exp").textContent = money(r.expected);
+    $("rng").textContent = money(r.low80) + "–" + Math.round(r.high80);
+
+    // scale: fit band and where your rent lands
+    const lo = Math.min(rent, r.low80) * 0.85, hi = Math.max(rent, r.high80) * 1.12;
+    const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%";
+    $("band").style.left = x(r.low80);
+    $("band").style.width = ((r.high80 - r.low80) / (hi - lo) * 100).toFixed(2) + "%";
+    $("lo").style.left = x(r.low80); $("lo").textContent = money(r.low80);
+    $("hi").style.left = x(r.high80); $("hi").textContent = money(r.high80);
+    $("you").style.left = x(rent);
+    $("you").querySelector("i").textContent = "you " + money(rent);
+    $("pk-v").textContent = word[r.verdict];
+    $("pk-t").textContent = `expected ${money(r.expected)} · usual ${money(r.low80)}–${Math.round(r.high80)}`;
+  }
+  // phones: a verdict bar while the form is on screen but the ticket isn't
+  let formIn = false, ticketIn = false;
+  const peek = () => $("peek").classList.toggle("on", formIn && !ticketIn);
+  new IntersectionObserver(e => { formIn = e[0].isIntersecting; peek(); }).observe(f);
+  new IntersectionObserver(e => { ticketIn = e[0].isIntersecting; peek(); }, { threshold: .35 }).observe(document.querySelector(".ticket"));
+  f.addEventListener("input", run);
+  f.addEventListener("submit", e => e.preventDefault());
+  run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Whitelist: the repo holds only the README, the website, the model notebook and the 5 Power BI data files.
+*
+!*/
+!.gitignore
+!README.md
+!website/*
+!Functions/fit_rent_model.ipynb
+!Data Collection/melbourne_rental_dataset/final/powerbi/rooms.csv
+!Data Collection/melbourne_rental_dataset/final/powerbi/suburbs.csv
+!Data Collection/melbourne_rental_dataset/final/powerbi/model_effects.csv
+!Data Collection/melbourne_rental_dataset/final/powerbi/test_predictions.csv
+!Data Collection/melbourne_rental_dataset/final/powerbi/summary.csv
+.DS_Store
+!mugged.fit dashboard.pbix
+!mugged.fit dashboard.pdf
