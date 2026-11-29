@@ -188,16 +188,17 @@ Rerunning it reproduces the published files exactly.
 
 ## 10. The Power BI dashboard
 
-- `mugged.fit dashboard.pbix` is the Power BI Desktop report. It loads the five CSV files from section 7; if Power BI can't find them, point the data source at your copy of the `powerbi` folder (Transform data → Data source settings).
-- [`mugged.fit dashboard.pdf`](mugged.fit%20dashboard.pdf) has the three dashboard pages, map included, for anyone without Power BI.
+- [`dashboard/mugged.fit dashboard.pbix`](dashboard/mugged.fit%20dashboard.pbix) is the Power BI Desktop report. It loads the five CSV files from section 7; if Power BI can't find them, point the data source at your copy of the `powerbi` folder (Transform data → Data source settings).
+- [`dashboard/mugged.fit dashboard.pdf`](dashboard/mugged.fit%20dashboard.pdf) has the three dashboard pages, map included, for anyone without Power BI.
 
 ## 11. Repo layout
 
 ```
 mugged.fit/
 ├── README.md
-├── mugged.fit dashboard.pbix      Power BI report
-├── mugged.fit dashboard.pdf       the three dashboard pages as a PDF
+├── dashboard/
+│   ├── mugged.fit dashboard.pbix  Power BI report
+│   └── mugged.fit dashboard.pdf   the three dashboard pages as a PDF
 ├── Functions/
 │   └── fit_rent_model.ipynb       the model
 ├── Data Collection/melbourne_rental_dataset/final/powerbi/

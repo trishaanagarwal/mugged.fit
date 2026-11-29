@@ -11,5 +11,5 @@
 !Data Collection/melbourne_rental_dataset/final/powerbi/test_predictions.csv
 !Data Collection/melbourne_rental_dataset/final/powerbi/summary.csv
 .DS_Store
-!mugged.fit dashboard.pbix
-!mugged.fit dashboard.pdf
+!dashboard/
+!dashboard/*
