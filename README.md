@@ -49,7 +49,7 @@ The data was collected for non-commercial research only: this is a student proje
 
 **Who did what:**
 
-- **Trishaan Agarwal** set the research design: the 40 suburbs, every variable and how it is defined, the classification rules (what counts as a private room, when bills count as included, what to exclude), and which listings were good enough to keep. He hand-checked the test rooms in his own browser, and also tried browser AI agents for gathering listings (see below).
+- **Trishaan Agarwal** set the research design: the 40 suburbs, every variable and how it is defined, the classification rules (what counts as a private room, when bills count as included, what to exclude), and which listings were good enough to keep. Trishaan hand-checked the test rooms in their own browser and also tried browser AI agents for gathering listings (see below).
 - **Claude Code** ran the Apify scrapers (`collect.py`), one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved, and every source was mapped to one shared schema. Claude Code also built the bookmarklet (`Data Collection/bookmarklet/`) used for hand-checking: it reads the data embedded in each Flatmates listing page and asks only for what has to be judged from the photos.
 
 When Flatmates pushed back with HTTP 429 errors, scraping was stopped instead of being pushed harder. Only the Flatmates room data went into the final model.
