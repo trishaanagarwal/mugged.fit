@@ -232,3 +232,10 @@ footer{padding:clamp(72px,10vh,112px) 0 32px}
 @media (max-width:359px) and (max-height:760px){
   .words{font-size:min(27vw,calc((100svh - 400px)/2.9))}
 }
+/* GitHub button in the nav */
+.nav .wrap{gap:24px}
+.nav nav{margin-left:auto}
+.btn--gh{min-height:40px;padding:0 16px;font-size:15px;gap:10px;white-space:nowrap}
+.btn--gh .gh-mark,.foot .gh-mark{flex:none}
+.gh-short{display:none}
+@media (max-width:639px){.gh-long{display:none}.gh-short{display:inline}.btn--gh{min-height:44px;padding:0 14px}}
