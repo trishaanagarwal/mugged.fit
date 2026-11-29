@@ -237,5 +237,4 @@ footer{padding:clamp(72px,10vh,112px) 0 32px}
 .nav nav{margin-left:auto}
 .btn--gh{min-height:40px;padding:0 16px;font-size:15px;gap:10px;white-space:nowrap}
 .btn--gh .gh-mark,.foot .gh-mark{flex:none}
-.gh-short{display:none}
-@media (max-width:639px){.gh-long{display:none}.gh-short{display:inline}.btn--gh{min-height:44px;padding:0 14px}}
+@media (max-width:639px){.gh-long{display:none}.btn--gh{min-height:44px;padding:0 14px}}

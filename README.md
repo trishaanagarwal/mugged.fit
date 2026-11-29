@@ -2,11 +2,23 @@
 
 A rent checker for Melbourne share-house rooms. Enter a room's details and its weekly rent, and it tells you whether you're being **mugged**, the price is a **fit**, or you've found a **bargain**.
 
+Live at **[mugged.fit](https://mugged.fit)**.
+
+## Who made what
+
+| Part | Made by |
+|---|---|
+| Data collection, hand-checking and the econometric model (`Functions/fit_rent_model.ipynb`) | Trishaan Agarwal |
+| Power BI dashboard (`dashboard/`) | Trishaan Agarwal |
+| Website (`website/`) | Built with Claude Code |
+
 ## 1. The data
 
 This repo holds the cleaned data behind the model and dashboard (section 7), not the collection scripts or the raw scraped listings.
 
-**Training set:** 1,104 rooms in 36 Melbourne suburbs, collected from Flatmates search-result cards in November 2026. `model_cards.py` writes `final/card_rooms.csv` and the notebook reads that file.
+**In total: 1,163 rooms** = 1,104 training rooms + 59 test rooms. The dashboard's room count and median ($325) use all 1,163; the model is trained on the 1,104.
+
+**Training set:** 1,104 rooms in 36 Melbourne suburbs, collected automatically from Flatmates search-result cards in November 2026. `model_cards.py` writes `final/card_rooms.csv` and the notebook reads that file.
 
 **Test set:** 59 rooms checked by hand with the bookmarklet. 68 rooms were checked and 59 were usable. These rooms are never used in training.
 
@@ -31,11 +43,15 @@ This repo holds the cleaned data behind the model and dashboard (section 7), not
 
 ### How the data was collected
 
+In short: **training data was collected automatically by a scraper; the 59 test rooms were checked by hand.**
+
 Listings were collected with Apify scrapers (`collect.py`), one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved. Every source was mapped to one shared schema so they could be compared and merged.
 
 Rooms used as the test set were checked by hand in the browser with the bookmarklet (`Data Collection/bookmarklet/`): each listing page was opened and every field was read off the page. When Flatmates pushed back with HTTP 429 errors, scraping was stopped instead of being pushed harder.
 
 Only the Flatmates room data went into the final model.
+
+**No AI-generated data is in the dataset.** Early on, a browser AI assistant was tried for filling in the hand-check list; it invented listings, so all of its work was thrown out and the hand-checking was redone with the bookmarklet, which reads each page's own data.
 
 ## 2. The model
 

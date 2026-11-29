@@ -17,19 +17,6 @@
 
   // suburbs the model knows (built with DOM calls, never as HTML strings)
   for (const s of m.suburbs) $("suburb").add(new Option(s, s, false, s === "Brunswick"));
-  // number chips
-  f.querySelectorAll("[data-count]").forEach(g => {
-    const max = +g.dataset.max;
-    for (let i = +g.dataset.min; i <= max; i++) {
-      const label = document.createElement("label");
-      const input = Object.assign(document.createElement("input"), { type: "radio", name: g.dataset.count, value: i, checked: i === +g.dataset.val });
-      const span = document.createElement("span");
-      span.textContent = i === max && g.dataset.count !== "baths" ? i + "+" : i;
-      label.append(input, span);
-      g.append(label);
-    }
-  });
-
   const lines = {
     mugged: r => r.overpriced
       ? "Daylight robbery. About 39 in 40 rooms like this cost less."
