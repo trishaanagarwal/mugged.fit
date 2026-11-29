@@ -90,7 +90,11 @@ log(rent) ~ suburb + bathroom + bills + furnished + shared_room + student + beds
 | Bathroom not stated | −25.3% | −28.3% to −22.3% | < 0.001 |
 | Shared room | −28.1% | −31.1% to −24.9% | < 0.001 |
 
-Student accommodation and household size are not significant at the 5% level. The "unknown" bills and furnished levels (not shown) have very wide intervals because the two overlap almost completely, which is the rank warning above.
+Student accommodation and household size are not significant at the 5% level.
+
+**Where "student accommodation" comes from:** it wasn't collected by hand. Every Flatmates search card is headed with one of five room types (private room with ensuite, own bathroom or shared bathroom; shared room; student accommodation), and `student` is 1 when the card says "Student accommodation". 58 of the 1,104 training rooms are student accommodation, mostly near universities (North Melbourne, Carlton, Clayton, Burwood). None of the 59 hand-checked test rooms are, so this effect is untested out of sample.
+
+The "unknown" bills and furnished levels (not shown) have very wide intervals because the two overlap almost completely, which is the rank warning above.
 
 The same standard room is predicted at $360 a week in Southbank and $244 a week in Preston.
 
