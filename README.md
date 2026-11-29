@@ -18,7 +18,7 @@ This repo holds the cleaned data behind the model and dashboard (section 7), not
 
 **In total: 1,163 rooms** = 1,104 training rooms + 59 test rooms. The dashboard's room count and median ($325) use all 1,163; the model is trained on the 1,104.
 
-**Training set:** 1,104 rooms in 36 Melbourne suburbs, collected automatically from Flatmates search-result cards in November 2026. `model_cards.py` writes `final/card_rooms.csv` and the notebook reads that file.
+**Training set:** 1,104 rooms in 36 Melbourne suburbs, collected automatically from Flatmates search-result cards in November 2026. They are the `set = train` rows of [`data/rooms.csv`](data/rooms.csv), which the notebook reads.
 
 **Test set:** 59 rooms checked by hand with the bookmarklet. 68 rooms were checked and 59 were usable. These rooms are never used in training.
 
@@ -29,7 +29,7 @@ This repo holds the cleaned data behind the model and dashboard (section 7), not
 - Fitzroy North
 - Albert Park
 
-**Bills and furnished labels** come from Flatmates' own search filters (`collect_filters.py`). The search caps were hit, so only about 23 of the 40 suburbs got labels. Rooms in the other suburbs are marked "unknown".
+**Bills and furnished labels** come from Flatmates' own search filters. The search caps were hit, so only about 23 of the 40 suburbs got labels. Rooms in the other suburbs are marked "unknown".
 
 **Accuracy of the card data**, checked against the hand-checked pages:
 
@@ -50,7 +50,7 @@ The data was collected for non-commercial research only: this is a student proje
 **Who did what:**
 
 - **Trishaan Agarwal** set the research design: the 40 suburbs, every variable and how it is defined, the classification rules (what counts as a private room, when bills count as included, what to exclude), and which listings were good enough to keep. Trishaan hand-checked the test rooms in their own browser and also tried browser AI agents for gathering listings (see below).
-- **Claude Code** ran the Apify scrapers (`collect.py`), one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved, and every source was mapped to one shared schema. Claude Code also built the bookmarklet (not in this repo) used for hand-checking: it reads the data embedded in each Flatmates listing page and asks only for what has to be judged from the photos.
+- **Claude Code** ran the Apify scrapers, one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved, and every source was mapped to one shared schema. Claude Code also built the bookmarklet used for hand-checking: it reads the data embedded in each Flatmates listing page and asks only for what has to be judged from the photos.
 
 When Flatmates pushed back with HTTP 429 errors, scraping was stopped instead of being pushed harder. Only the Flatmates room data went into the final model.
 
@@ -191,10 +191,10 @@ The five tables the notebook's export cell writes, which also feed the Power BI 
 
 ## 8. The website
 
-- [`website/index.html`](website/index.html) is the whole site, and [`website/checker.js`](website/checker.js) runs the rent check in the browser with the same maths as the notebook's `check_room`.
+- [`website/index.html`](website/index.html) is the page, [`website/styles.css`](website/styles.css) its styles and [`website/app.js`](website/app.js) the form; [`website/checker.js`](website/checker.js) runs the rent check in the browser with the same maths as the notebook's `check_room`.
 - [`website/model.json`](website/model.json) is written by the notebook's last cell. It holds the coefficients, the HC3 covariance matrix, the residual variance and the 80% and 95% cut-offs.
-- `page1.png` to `page3.png` are the three Power BI dashboard pages.
-- The browser maths was checked against statsmodels on 500 random rooms and matches to 9 decimal places.
+- [`page1.png`](website/page1.png) to [`page3.png`](website/page3.png) are the three Power BI dashboard pages, [`share.jpg`](website/share.jpg) the link-preview image, [`vercel.json`](website/vercel.json) the security headers.
+- The browser maths was checked against statsmodels on 500 random rooms and matches to 9 decimal places (the test script is not in this repo).
 - To run it locally: `cd website && python3 -m http.server`, then open http://localhost:8000.
 
 ## 9. The model
@@ -219,6 +219,7 @@ Rerunning it reproduces the published files exactly.
 ```
 mugged.fit/
 ├── README.md
+├── .gitignore
 ├── dashboard/
 │   ├── mugged.fit dashboard.pbix  Power BI report
 │   └── mugged.fit dashboard.pdf   the three dashboard pages as a PDF
@@ -231,9 +232,10 @@ mugged.fit/
 │   ├── test_predictions.csv
 │   └── summary.csv
 └── website/
-    ├── index.html
+    ├── index.html, styles.css, app.js
     ├── checker.js
     ├── model.json
-    ├── favicon.svg
+    ├── vercel.json
+    ├── favicon.svg, share.jpg
     └── page1.png, page2.png, page3.png
 ```
