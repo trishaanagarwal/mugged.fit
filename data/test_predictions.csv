@@ -1,0 +1,60 @@
+suburb,bathroom,bills,furnished,rent,predicted,low80,high80,verdict,url
+Preston,own,excluded,no,300.0,279.0,208.0,374.0,fit,https://flatmates.com.au/share-house-melbourne-preston-3072-P2028121
+Kew,own,excluded,no,350.0,308.0,234.0,405.0,fit,https://flatmates.com.au/share-house-melbourne-kew-3101-P597847
+St Kilda,ensuite,included,yes,650.0,443.0,343.0,572.0,mugged,https://flatmates.com.au/share-house-melbourne-st-kilda-3182-P1689751
+Docklands,own,excluded,yes,397.0,434.0,336.0,561.0,fit,https://flatmates.com.au/share-house-melbourne-docklands-3008-P1831150
+Docklands,own,included,yes,410.0,451.0,349.0,582.0,fit,https://flatmates.com.au/share-house-melbourne-docklands-3008-P1635785
+Docklands,own,included,yes,510.0,458.0,354.0,591.0,fit,https://flatmates.com.au/share-house-melbourne-docklands-3008-P1212122
+Brunswick West,own,excluded,no,277.0,350.0,261.0,468.0,fit,https://flatmates.com.au/share-house-melbourne-brunswick-west-3055-P2045917
+Brunswick,own,excluded,yes,380.0,390.0,302.0,504.0,fit,https://flatmates.com.au/share-house-melbourne-brunswick-3056-P2033677
+West Melbourne,own,excluded,yes,425.0,420.0,326.0,542.0,fit,https://flatmates.com.au/share-house-melbourne-west-melbourne-3003-P2026629
+West Melbourne,own,included,yes,430.0,440.0,341.0,568.0,fit,https://flatmates.com.au/share-house-melbourne-west-melbourne-3003-P1628353
+West Melbourne,own,included,yes,430.0,440.0,341.0,568.0,fit,https://flatmates.com.au/share-house-melbourne-west-melbourne-3003-P1819052
+Elwood,own,excluded,yes,500.0,376.0,290.0,486.0,mugged,https://flatmates.com.au/share-house-melbourne-elwood-3184-P2037192
+Box Hill,own,excluded,yes,400.0,335.0,251.0,448.0,fit,https://flatmates.com.au/share-house-melbourne-box-hill-3128-P1948136
+Parkville,own,included,yes,375.0,380.0,291.0,495.0,fit,https://flatmates.com.au/share-house-melbourne-parkville-3052-P1515607
+Parkville,ensuite,excluded,yes,307.0,380.0,291.0,497.0,fit,https://flatmates.com.au/share-house-melbourne-parkville-3052-P2042163
+Parkville,own,included,yes,360.0,380.0,291.0,495.0,fit,https://flatmates.com.au/share-house-melbourne-parkville-3052-P2045536
+Carlton,own,included,yes,440.0,385.0,298.0,497.0,fit,https://flatmates.com.au/share-house-melbourne-carlton-3053-P2007241
+Carlton,ensuite,included,yes,470.0,422.0,327.0,545.0,fit,https://flatmates.com.au/share-house-melbourne-carlton-3053-P2017422
+Carlton,shared,included,yes,275.0,338.0,262.0,436.0,fit,https://flatmates.com.au/share-house-melbourne-carlton-3053-P242508
+Carlton,own,excluded,yes,450.0,381.0,296.0,492.0,fit,https://flatmates.com.au/share-house-melbourne-carlton-3053-P1922190
+Thornbury,shared,included,yes,350.0,306.0,229.0,408.0,fit,https://flatmates.com.au/share-house-melbourne-thornbury-3071-P662317
+Burwood,own,excluded,yes,250.0,289.0,217.0,385.0,fit,https://flatmates.com.au/share-house-melbourne-burwood-3125-P2046440
+Port Melbourne,own,excluded,yes,400.0,407.0,315.0,527.0,fit,https://flatmates.com.au/share-house-melbourne-port-melbourne-3207-P1593789
+Kensington,own,excluded,yes,340.0,335.0,251.0,446.0,fit,https://flatmates.com.au/share-house-melbourne-kensington-3031-P2031416
+Southbank,own,included,yes,650.0,469.0,364.0,604.0,mugged,https://flatmates.com.au/share-house-melbourne-southbank-3006-P1689613
+Southbank,own,excluded,yes,430.0,445.0,345.0,573.0,fit,https://flatmates.com.au/share-house-melbourne-southbank-3006-P1727950
+Southbank,own,excluded,yes,390.0,445.0,345.0,573.0,fit,https://flatmates.com.au/share-house-melbourne-southbank-3006-P2052030
+Abbotsford,own,included,yes,350.0,401.0,310.0,518.0,fit,https://flatmates.com.au/share-house-melbourne-abbotsford-3067-P2055372
+Abbotsford,own,included,yes,380.0,398.0,308.0,515.0,fit,https://flatmates.com.au/homestay-melbourne-abbotsford-3067-P1053341
+Abbotsford,own,excluded,yes,350.0,380.0,294.0,491.0,fit,https://flatmates.com.au/share-house-melbourne-abbotsford-3067-P2055151
+Northcote,shared,excluded,no,306.0,262.0,188.0,364.0,fit,https://flatmates.com.au/share-house-melbourne-northcote-3070-P1821540
+North Melbourne,own,included,yes,480.0,424.0,327.0,550.0,fit,https://flatmates.com.au/share-house-melbourne-north-melbourne-3051-P2056017
+North Melbourne,own,excluded,yes,360.0,399.0,308.0,518.0,fit,https://flatmates.com.au/share-house-melbourne-north-melbourne-3051-P1753010
+North Melbourne,own,excluded,yes,350.0,397.0,306.0,515.0,fit,https://flatmates.com.au/share-house-melbourne-north-melbourne-3051-P1928737
+Bundoora,own,excluded,yes,300.0,307.0,231.0,409.0,fit,https://flatmates.com.au/share-house-melbourne-bundoora-3083-P1434537
+Clayton,own,included,yes,315.0,354.0,267.0,471.0,fit,https://flatmates.com.au/share-house-melbourne-clayton-3168-P2043356
+Windsor,own,excluded,no,378.0,346.0,267.0,449.0,fit,https://flatmates.com.au/share-house-melbourne-windsor-3181-P1870267
+Footscray,own,excluded,yes,300.0,334.0,251.0,444.0,fit,https://flatmates.com.au/share-house-melbourne-footscray-3011-P1806008
+Richmond,own,included,yes,450.0,434.0,335.0,560.0,fit,https://flatmates.com.au/share-house-melbourne-richmond-3121-P2031084
+Moonee Ponds,own,included,yes,350.0,360.0,270.0,479.0,fit,https://flatmates.com.au/share-house-melbourne-moonee-ponds-3039-P2051115
+Collingwood,own,included,yes,550.0,439.0,338.0,571.0,fit,https://flatmates.com.au/share-house-melbourne-collingwood-3066-P1213501
+Collingwood,shared,included,yes,430.0,369.0,284.0,479.0,fit,https://flatmates.com.au/share-house-melbourne-collingwood-3066-P1138991
+Collingwood,shared,excluded,no,421.0,324.0,248.0,421.0,fit,https://flatmates.com.au/share-house-melbourne-collingwood-3066-P2053500
+Brunswick East,own,excluded,no,450.0,331.0,251.0,435.0,mugged,https://flatmates.com.au/share-house-melbourne-brunswick-east-3057-P1983745
+Flemington,own,excluded,yes,350.0,307.0,230.0,409.0,fit,https://flatmates.com.au/share-house-melbourne-flemington-3031-P2055701
+South Melbourne,ensuite,excluded,no,450.0,423.0,318.0,562.0,fit,https://flatmates.com.au/share-house-melbourne-south-melbourne-3205-P2017714
+Coburg,own,excluded,yes,320.0,309.0,231.0,413.0,fit,https://flatmates.com.au/share-house-melbourne-coburg-3058-P1688832
+Melbourne,own,included,yes,550.0,471.0,364.0,610.0,fit,https://flatmates.com.au/share-house-melbourne-3000-P2043214
+Melbourne,own,excluded,yes,400.0,443.0,342.0,574.0,fit,https://flatmates.com.au/share-house-melbourne-3000-P575242
+Melbourne,own,included,yes,450.0,464.0,359.0,600.0,fit,https://flatmates.com.au/share-house-melbourne-3000-P1800111
+Melbourne,own,included,yes,550.0,467.0,361.0,605.0,fit,https://flatmates.com.au/share-house-melbourne-3000-P1214673
+Melbourne,own,included,yes,425.0,464.0,359.0,600.0,fit,https://flatmates.com.au/share-house-melbourne-3000-P1689785
+Caulfield North,own,included,yes,350.0,369.0,277.0,492.0,fit,https://flatmates.com.au/share-house-melbourne-caulfield-north-3161-P1983303
+Prahran,own,excluded,yes,400.0,445.0,344.0,576.0,fit,https://flatmates.com.au/share-house-melbourne-prahran-3181-P2016064
+Hawthorn,own,included,yes,300.0,375.0,288.0,487.0,fit,https://flatmates.com.au/share-house-melbourne-hawthorn-3122-P2048622
+South Yarra,own,included,yes,420.0,429.0,332.0,554.0,fit,https://flatmates.com.au/share-house-melbourne-south-yarra-3141-P1359270
+Fitzroy,shared,included,yes,450.0,332.0,254.0,435.0,mugged,https://flatmates.com.au/share-house-melbourne-fitzroy-3065-P409289
+Fitzroy,ensuite,excluded,yes,450.0,402.0,307.0,526.0,fit,https://flatmates.com.au/share-house-melbourne-fitzroy-3065-P1352405
+Fitzroy,own,excluded,yes,400.0,394.0,301.0,516.0,fit,https://flatmates.com.au/share-house-melbourne-fitzroy-3065-P2053257

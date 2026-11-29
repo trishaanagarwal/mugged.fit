@@ -5,11 +5,8 @@
 !README.md
 !website/*
 !Functions/fit_rent_model.ipynb
-!Data Collection/melbourne_rental_dataset/final/powerbi/rooms.csv
-!Data Collection/melbourne_rental_dataset/final/powerbi/suburbs.csv
-!Data Collection/melbourne_rental_dataset/final/powerbi/model_effects.csv
-!Data Collection/melbourne_rental_dataset/final/powerbi/test_predictions.csv
-!Data Collection/melbourne_rental_dataset/final/powerbi/summary.csv
+!data/
+!data/*.csv
 .DS_Store
 !dashboard/
 !dashboard/*

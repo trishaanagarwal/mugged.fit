@@ -50,7 +50,7 @@ The data was collected for non-commercial research only: this is a student proje
 **Who did what:**
 
 - **Trishaan Agarwal** set the research design: the 40 suburbs, every variable and how it is defined, the classification rules (what counts as a private room, when bills count as included, what to exclude), and which listings were good enough to keep. Trishaan hand-checked the test rooms in their own browser and also tried browser AI agents for gathering listings (see below).
-- **Claude Code** ran the Apify scrapers (`collect.py`), one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved, and every source was mapped to one shared schema. Claude Code also built the bookmarklet (`Data Collection/bookmarklet/`) used for hand-checking: it reads the data embedded in each Flatmates listing page and asks only for what has to be judged from the photos.
+- **Claude Code** ran the Apify scrapers (`collect.py`), one per source: Flatmates, realestate.com.au, Facebook Marketplace and Gumtree. Contact, seller and agent fields were stripped before anything was saved, and every source was mapped to one shared schema. Claude Code also built the bookmarklet (not in this repo) used for hand-checking: it reads the data embedded in each Flatmates listing page and asks only for what has to be judged from the photos.
 
 When Flatmates pushed back with HTTP 429 errors, scraping was stopped instead of being pushed harder. Only the Flatmates room data went into the final model.
 
@@ -179,15 +179,15 @@ interval = exp( xᵀβ ± z · se_pred )     z = 1.2816 for 80%, 1.9600 for 95%
 
 ## 7. The data files
 
-The five tables the notebook's export cell writes, which also feed the Power BI dashboard. They are in [`Data Collection/melbourne_rental_dataset/final/powerbi/`](Data%20Collection/melbourne_rental_dataset/final/powerbi/).
+The five tables the notebook's export cell writes, which also feed the Power BI dashboard. They are in [`data/`](data/).
 
 | File | Rows | What it holds |
 |---|---|---|
-| [`rooms.csv`](Data%20Collection/melbourne_rental_dataset/final/powerbi/rooms.csv) | 1,163 | Every room: `url`, `suburb`, `rent` (weekly $), `bathroom` (ensuite / own / shared / not stated), `shared_room` and `student` (1 = yes), `beds`, `baths`, `occupants` (size of the place), `bills` and `furnished` (included / excluded / unknown, yes / no / unknown), `set` (train or test) |
-| [`suburbs.csv`](Data%20Collection/melbourne_rental_dataset/final/powerbi/suburbs.csv) | 36 | Per suburb: training `rooms`, `median_rent`, and `standard_room_price`, the model's price for one standard room (shared bathroom, bills excluded, furnished, 3 beds, 1 bath, 2 other people) |
-| [`model_effects.csv`](Data%20Collection/melbourne_rental_dataset/final/powerbi/model_effects.csv) | 12 | Each room feature and its `pct_change` in rent |
-| [`test_predictions.csv`](Data%20Collection/melbourne_rental_dataset/final/powerbi/test_predictions.csv) | 59 | Each hand-checked room: its features, asking `rent`, `predicted`, the 80% interval (`low80`, `high80`) and the `verdict` |
-| [`summary.csv`](Data%20Collection/melbourne_rental_dataset/final/powerbi/summary.csv) | 6 | Headline numbers: room counts, suburbs, model and baseline error, share within $50 |
+| [`rooms.csv`](data/rooms.csv) | 1,163 | Every room: `url`, `suburb`, `rent` (weekly $), `bathroom` (ensuite / own / shared / not stated), `shared_room` and `student` (1 = yes), `beds`, `baths`, `occupants` (size of the place), `bills` and `furnished` (included / excluded / unknown, yes / no / unknown), `set` (train or test) |
+| [`suburbs.csv`](data/suburbs.csv) | 36 | Per suburb: training `rooms`, `median_rent`, and `standard_room_price`, the model's price for one standard room (shared bathroom, bills excluded, furnished, 3 beds, 1 bath, 2 other people) |
+| [`model_effects.csv`](data/model_effects.csv) | 12 | Each room feature and its `pct_change` in rent |
+| [`test_predictions.csv`](data/test_predictions.csv) | 59 | Each hand-checked room: its features, asking `rent`, `predicted`, the 80% interval (`low80`, `high80`) and the `verdict` |
+| [`summary.csv`](data/summary.csv) | 6 | Headline numbers: room counts, suburbs, model and baseline error, share within $50 |
 
 ## 8. The website
 
@@ -199,7 +199,7 @@ The five tables the notebook's export cell writes, which also feed the Power BI 
 
 ## 9. The model
 
-[`Functions/fit_rent_model.ipynb`](Functions/fit_rent_model.ipynb) fits the model, tests it, writes the five data files and writes `website/model.json`. It reads [`rooms.csv`](Data%20Collection/melbourne_rental_dataset/final/powerbi/rooms.csv) with relative paths, so it runs straight from this repo:
+[`Functions/fit_rent_model.ipynb`](Functions/fit_rent_model.ipynb) fits the model, tests it, writes the five data files and writes `website/model.json`. It reads [`rooms.csv`](data/rooms.csv) with relative paths, so it runs straight from this repo:
 
 ```bash
 pip install pandas numpy statsmodels scipy jupyter
@@ -211,7 +211,7 @@ Rerunning it reproduces the published files exactly.
 
 ## 10. The Power BI dashboard
 
-- [`dashboard/mugged.fit dashboard.pbix`](dashboard/mugged.fit%20dashboard.pbix) is the Power BI Desktop report. It loads the five CSV files from section 7; if Power BI can't find them, point the data source at your copy of the `powerbi` folder (Transform data → Data source settings).
+- [`dashboard/mugged.fit dashboard.pbix`](dashboard/mugged.fit%20dashboard.pbix) is the Power BI Desktop report. It loads the five CSV files from section 7; if Power BI can't find them, point the data source at your copy of the `data` folder (Transform data → Data source settings).
 - [`dashboard/mugged.fit dashboard.pdf`](dashboard/mugged.fit%20dashboard.pdf) has the three dashboard pages, map included, for anyone without Power BI.
 
 ## 11. Repo layout
@@ -224,7 +224,7 @@ mugged.fit/
 │   └── mugged.fit dashboard.pdf   the three dashboard pages as a PDF
 ├── Functions/
 │   └── fit_rent_model.ipynb       the model
-├── Data Collection/melbourne_rental_dataset/final/powerbi/
+├── data/
 │   ├── rooms.csv
 │   ├── suburbs.csv
 │   ├── model_effects.csv

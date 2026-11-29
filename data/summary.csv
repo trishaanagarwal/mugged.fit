@@ -1,0 +1,7 @@
+metric,value
+Training rooms,1104
+Hand-checked test rooms,59
+Suburbs,36
+"Average error, model ($/wk)",48
+"Average error, median guess ($/wk)",91
+Test rooms within $50 (%),64
